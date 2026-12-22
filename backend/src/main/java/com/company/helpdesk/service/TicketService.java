@@ -4,6 +4,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import com.company.helpdesk.dto.PageResponse;
+import com.company.helpdesk.enums.TicketPriority;
 
 import com.company.helpdesk.dto.CommentRequest;
 import com.company.helpdesk.dto.CommentResponse;
@@ -52,8 +57,20 @@ public class TicketService {
         return TicketResponse.from(ticketRepository.save(ticket));
     }
 
-    public List<TicketResponse> findAll() {
-        return ticketRepository.findAll().stream().map(TicketResponse::from).toList();
+    // Every filter is optional: null means "don't filter by this"
+    public PageResponse<TicketResponse> findAll(TicketStatus status, TicketPriority priority,
+                                                Long assignedTo, Long createdBy, String search,
+                                                Pageable pageable) {
+        Specification<Ticket> filters = Specification.allOf(
+                (root, query, cb) -> status == null ? null : cb.equal(root.get("status"), status),
+                (root, query, cb) -> priority == null ? null : cb.equal(root.get("priority"), priority),
+                (root, query, cb) -> assignedTo == null ? null : cb.equal(root.get("assignedTo").get("id"), assignedTo),
+                (root, query, cb) -> createdBy == null ? null : cb.equal(root.get("createdBy").get("id"), createdBy),
+                (root, query, cb) -> search == null ? null
+                        : cb.like(cb.lower(root.get("title")), "%" + search.toLowerCase() + "%"));
+
+        Page<TicketResponse> page = ticketRepository.findAll(filters, pageable).map(TicketResponse::from);
+        return PageResponse.from(page);
     }
 
     public TicketResponse findById(Long id) {
