@@ -1,3 +1,4 @@
+import UserSelector from './UserSelector.jsx'
 import { NavLink } from 'react-router-dom'
 
 const links = [
@@ -21,7 +22,7 @@ export default function NavBar() {
             </li>
           ))}
         </ul>
-        {/* TODO: role/user selector (spec section 1: no real login, pick a sample user) */}
+        <UserSelector /> pick a sample user) */
       </div>
     </nav>
   )
