@@ -1,0 +1,9 @@
+-- Sample users for the role selector (spec §1: no real login).
+-- Run after the backend has started once (Hibernate creates the tables):
+--   psql -U helpdesk -d helpdesk -f database/seed-data.sql
+-- TODO (Day 3): fill in once the users table exists, e.g.
+-- INSERT INTO users (name, email, role, created_at) VALUES
+--   ('Alice Employee', 'alice@example.com', 'EMPLOYEE', now()),
+--   ('Sam Agent',      'sam@example.com',   'SUPPORT_AGENT', now()),
+--   ('Ada Admin',      'ada@example.com',   'ADMIN', now())
+-- ON CONFLICT (email) DO NOTHING;
