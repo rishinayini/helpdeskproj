@@ -22,7 +22,7 @@ export default function NavBar() {
             </li>
           ))}
         </ul>
-        <UserSelector /> pick a sample user) */
+        <UserSelector />
       </div>
     </nav>
   )
