@@ -92,6 +92,12 @@ public class TicketService {
         Ticket ticket = getTicketOrThrow(id);
         ensureNotClosed(ticket);
 
+        if (newStatus.ordinal() != ticket.getStatus().ordinal() + 1) {     
+        throw new BusinessRuleException(
+            "Cannot change status from " + ticket.getStatus() + " to " + newStatus);
+        }
+    
+
         if (newStatus == TicketStatus.IN_PROGRESS && ticket.getAssignedTo() == null) {
             throw new BusinessRuleException("Ticket must be assigned before it can be IN_PROGRESS");
         }
@@ -105,6 +111,7 @@ public class TicketService {
     @Transactional
     public CommentResponse addComment(Long ticketId, CommentRequest request) {
         Ticket ticket = getTicketOrThrow(ticketId);
+        ensureNotClosed(ticket);
         User author = userService.getUserOrThrow(request.userId());
 
         TicketComment comment = new TicketComment();
