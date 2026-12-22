@@ -1,9 +1,6 @@
 package com.company.helpdesk.exception;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
-@ResponseStatus(HttpStatus.NOT_FOUND)   // turns into a 404 automatically
+// 404 is now handled by GlobalExceptionHandler
 public class ResourceNotFoundException extends RuntimeException {
     public ResourceNotFoundException(String message) {
         super(message);

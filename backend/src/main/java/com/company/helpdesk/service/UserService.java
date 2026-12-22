@@ -54,8 +54,8 @@ public class UserService {
         user.setRole(request.role());
         return UserResponse.from(userRepository.save(user));
     }
-
-    private User getUserOrThrow(Long id) {
+    // public so TicketService can reuse it to look up ticket creators and assignees
+    public User getUserOrThrow(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User " + id + " not found"));
     }
