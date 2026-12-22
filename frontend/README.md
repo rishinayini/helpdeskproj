@@ -1,6 +1,10 @@
 # Frontend
 
-Created on Day 6:
+React app built with Vite. Start the backend first, then run:
 
-    npm create vite@latest . -- --template react
-    npm install react-router-dom axios bootstrap
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Requests to `/api` are forwarded to the backend on port 8080.
