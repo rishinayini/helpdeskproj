@@ -20,8 +20,13 @@ export default function UserProvider({ children }) {
 
   const currentUser = users.find((user) => user.id === currentUserId) ?? null
 
+  // Adds a newly created user to the shared list
+  function addUser(user) {
+    setUsers([...users, user])
+  }
+
   return (
-    <UserContext value={{ users, currentUser, setCurrentUserId, error }}>
+    <UserContext value={{ users, currentUser, setCurrentUserId, addUser, error }}>
       {children}
     </UserContext>
   )
