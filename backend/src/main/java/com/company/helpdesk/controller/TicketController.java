@@ -4,6 +4,12 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import com.company.helpdesk.dto.PageResponse;
+import com.company.helpdesk.enums.TicketPriority;
+import com.company.helpdesk.enums.TicketStatus;
 
 import com.company.helpdesk.dto.AssignRequest;
 import com.company.helpdesk.dto.CommentRequest;
@@ -35,8 +41,14 @@ public class TicketController {
     }
 
     @GetMapping
-    public List<TicketResponse> list() {
-        return ticketService.findAll();
+    public PageResponse<TicketResponse> list(
+            @RequestParam(required = false) TicketStatus status,
+            @RequestParam(required = false) TicketPriority priority,
+            @RequestParam(required = false) Long assignedTo,
+            @RequestParam(required = false) Long createdBy,
+            @RequestParam(required = false) String search,
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return ticketService.findAll(status, priority, assignedTo, createdBy, search, pageable);
     }
 
     @GetMapping("/{id}")
