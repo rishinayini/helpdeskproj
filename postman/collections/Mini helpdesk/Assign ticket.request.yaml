@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets/{{ticketId}}/assign"
+method: PATCH
+body:
+  type: json
+  content: '{ "assignedTo": 3 }'
+order: 9000

@@ -14,7 +14,15 @@ psql -d postgres -c "create database helpdesk owner helpdesk"
 ```
 Connection settings come from env vars with local defaults:
 `DB_URL` (default `jdbc:postgresql://localhost:5432/helpdesk`), `DB_USERNAME` (`helpdesk`), `DB_PASSWORD` (empty).
-If your Postgres requires a password (e.g. on Windows), set `DB_PASSWORD` before running.
+On Windows, set the password in PowerShell before running the backend or tests:
+```powershell
+$env:DB_PASSWORD = "your-password"
+```
+## Sample data
+Start the backend once so the tables are created, then run this from the project's top folder:
+```powershell
+& "C:\Program Files\PostgreSQL\16\bin\psql.exe" -h localhost -U helpdesk -d helpdesk -f database/seed-data.sql
+```
 
 ## Run the backend
 ```bash
@@ -35,4 +43,5 @@ backend/    Spring Boot API (com.company.helpdesk)
 frontend/   React + Vite app (Day 6)
 database/   seed-data.sql
 docs/       architecture.md, api-documentation.md
+postman/    Postman collection
 ```
