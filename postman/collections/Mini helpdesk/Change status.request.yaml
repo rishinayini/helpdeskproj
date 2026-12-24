@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets/{{ticketId}}/status"
+method: PATCH
+body:
+  type: json
+  content: '{ "status": "IN_PROGRESS" }'
+order: 10000

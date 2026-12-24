@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets/{{ticketId}}"
+method: PUT
+body:
+  type: json
+  content: '{ "title": "Broken mouse", "description": "Still broken", "priority": "HIGH" }'
+order: 8000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets"
+method: POST
+body:
+  type: json
+  content: '{ "title": "", "priority": "LOW", "createdBy": 1 }'
+order: 14000

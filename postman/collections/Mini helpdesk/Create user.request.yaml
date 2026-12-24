@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/users"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Postman User\",\r
+
+    \  \"email\": \"postman2@example.com\",\r
+
+    \  \"role\": \"EMPLOYEE\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: pm.collectionVariables.set("userId", pm.response.json().id)
+    language: text/javascript
+order: 2000
