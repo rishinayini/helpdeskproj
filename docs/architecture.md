@@ -1,6 +1,6 @@
 # Architecture
 
-Mini Helpdesk is a Spring Boot REST API with a PostgreSQL database. A React frontend is planned and will call the API over HTTP.
+Mini Helpdesk is a React frontend and a Spring Boot REST API with a PostgreSQL database. The frontend calls the API over HTTP.
 
 ## Request flow
 
@@ -32,6 +32,19 @@ All packages are inside `com.company.helpdesk`.
 | `dto` | The shapes of request and response JSON, so entities are never exposed directly. |
 | `enums` | The fixed values for role, status and priority. |
 | `exception` | Custom exceptions and the global error handler. |
+
+## Frontend
+
+The React code is in `frontend/src`.
+
+| Folder | Purpose |
+|---|---|
+| `pages` | One component for each screen: dashboard, tickets, ticket details, new ticket and users. |
+| `components` | Smaller parts used by the pages, such as the ticket table and comments. |
+| `context` | Shares the user list and the selected user with every component. |
+| `api` | The Axios client that sends requests to the backend. |
+
+During development, Vite forwards `/api` requests to Spring Boot on port 8080.
 
 ## Database
 

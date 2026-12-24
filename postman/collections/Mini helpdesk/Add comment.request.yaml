@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets/{{ticketId}}/comments"
+method: POST
+body:
+  type: json
+  content: '{ "userId": 3, "comment": "Looking into it" }'
+order: 11000

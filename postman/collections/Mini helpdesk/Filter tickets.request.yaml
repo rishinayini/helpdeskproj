@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/tickets?status=OPEN&page=0&size=5"
+method: GET
+queryParams:
+  status: OPEN
+  page: "0"
+  size: "5"
+order: 6000
