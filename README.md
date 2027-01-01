@@ -37,6 +37,9 @@ cd backend
 cd backend && ./mvnw test
 ```
 
+## Deploy
+See [docs/deploy-aws.md](docs/deploy-aws.md).
+
 ## Layout
 ```
 backend/    Spring Boot API (com.company.helpdesk)

@@ -67,4 +67,4 @@ Hibernate creates and updates the tables from the entity classes (`ddl-auto=upda
 - `CLOSED` tickets can't be changed or commented on.
 - Each user's email must be unique.
 
-There is no login. This is a learning prototype, so the API does not check who is making a request.
+There are no user accounts. This is a learning prototype, so the API does not check who is making a request. The deployed site has one shared password (see [deploy-aws.md](deploy-aws.md)).

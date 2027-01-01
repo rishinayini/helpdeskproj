@@ -23,6 +23,8 @@ export default function UserProvider({ children }) {
   // Adds a newly created user to the shared list
   function addUser(user) {
     setUsers([...users, user])
+    // The very first user: select them, so tickets can be created without a refresh
+    if (currentUserId === null) setCurrentUserId(user.id)
   }
 
   return (
