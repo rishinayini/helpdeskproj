@@ -32,6 +32,17 @@ cd backend
 - Hello check: http://localhost:8080/api/hello?name=You
 - Swagger UI: http://localhost:8080/swagger-ui.html
 
+## Run with Docker
+Runs the whole app and its own PostgreSQL database. Only Docker is needed, not Java, Node.js or PostgreSQL.
+```bash
+docker compose up --build       # then open http://localhost:8080
+```
+Add the sample data from a second terminal, once the app is running:
+```bash
+docker compose exec -T db psql -U helpdesk -d helpdesk < database/seed-data.sql
+```
+`docker compose down` stops it and keeps the data. `docker compose down -v` also deletes the data.
+
 ## Run tests
 ```bash
 cd backend && ./mvnw test

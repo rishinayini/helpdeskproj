@@ -1,0 +1,31 @@
+# Runs helpdesk and its database together: docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: helpdesk # only for local use; the database isn't reachable from outside Docker
+    volumes:
+      - db-data:/var/lib/postgresql/data # keeps the data when the container is removed
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U helpdesk -d helpdesk"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080" # only this computer can open it
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/helpdesk # "db" is the service name above
+      DB_USERNAME: helpdesk
+      DB_PASSWORD: helpdesk
+      TZ: America/Chicago # containers use UTC unless told otherwise
+    depends_on:
+      db:
+        condition: service_healthy # wait until the database is ready
+
+volumes:
+  db-data:
